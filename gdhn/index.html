@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cổng Giáo dục Hòa nhập</title>
+  <meta name="description" content="Kế hoạch giáo dục cá nhân, sổ đầu bài, hồ sơ tổ chuyên môn và kho học liệu giáo dục hòa nhập.">
+  <meta name="theme-color" content="#0f2557">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2557'/%3E%3Cpath d='M32 14 8 26l24 12 20-10v14h4V26z' fill='%23f5b942'/%3E%3Cpath d='M18 34v10c0 4 7 8 14 8s14-4 14-8V34l-14 7z' fill='%23fff'/%3E%3C/svg%3E">
+  <style>
+    html,body{margin:0;height:100%;background:#0f2557;font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif}
+    iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f3f5fa}
+    .loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;color:#fff}
+    .spin{width:40px;height:40px;border:4px solid rgba(255,255,255,.25);border-top-color:#f5b942;border-radius:50%;animation:s .8s linear infinite}
+    @keyframes s{to{transform:rotate(360deg)}}
+    .fallback{font-size:13px;opacity:.75}.fallback a{color:#f5b942}
+  </style>
+</head>
+<body>
+  <div class="loading" id="loading"><div class="spin"></div><b>Cổng Giáo dục Hòa nhập</b>
+    <span class="fallback">Không tải được? <a id="direct" href="#">Mở trực tiếp</a></span></div>
+  <script>
+    // ⬇️ DÁN URL ỨNG DỤNG WEB APPS SCRIPT (kết thúc bằng /exec) VÀO ĐÂY
+    var APP_URL = 'https://script.google.com/macros/s/XXXXXXXXXXXX/exec';
+
+    if (APP_URL.indexOf('XXXX') >= 0) { // chưa dán URL ứng dụng
+      document.getElementById('loading').innerHTML = '<b style="font-size:20px">Cổng Giáo dục Hòa nhập</b>' +
+        '<span style="opacity:.8;max-width:420px;text-align:center;line-height:1.6">Hệ thống đang được cài đặt. ' +
+        'Quản trị viên: hãy dán URL ứng dụng web Apps Script (…/exec) vào biến APP_URL trong tệp này.</span>';
+      throw new Error('Chưa cấu hình APP_URL');
+    }
+    var src = APP_URL + location.search;   // chuyển tiếp ?verify=MÃ để tra cứu chữ ký
+    document.getElementById('direct').href = src;
+    var f = document.createElement('iframe');
+    f.src = src;
+    f.title = 'Cổng Giáo dục Hòa nhập';
+    f.allow = 'clipboard-write; fullscreen';
+    f.onload = function () { document.getElementById('loading').style.display = 'none'; };
+    document.body.appendChild(f);
+  </script>
+</body>
+</html>
